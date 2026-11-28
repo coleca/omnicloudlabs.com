@@ -1,0 +1,73 @@
+# OmniCloud Labs LLC — Full Technical & Product Reference
+
+> Independent cloud platform engineering, AI product delivery, and digital publishing studio based in Florida, United States.
+
+Canonical Website: https://omnicloudlabs.com/
+Summary Index: https://omnicloudlabs.com/llms.txt
+Contact: hello@omnicloudlabs.com | Support & Billing: cole@omnicloudlabs.com
+
+---
+
+## Technical & Engineering Capabilities
+
+OmniCloud Labs partners with startup founders, product engineers, and technical leaders where product surface and cloud infrastructure move together:
+
+- **Cloud & Platform Engineering**: Service architecture, CI/CD pipelines, Cloudflare Workers/Pages/D1/R2 and BigQuery data platforms, observability, identity boundaries, and operable cloud infrastructure.
+- **AI Applications & Internal Tools**: Copilots, retrieval-backed applications, agent workflows, and internal automation systems tied directly to production data and business logic.
+- **Delivery Acceleration**: Scoped senior execution across an **Assess -> Build -> Scale** engagement model that ships working production software rather than recommendation decks.
+
+---
+
+## Live Products & Research Platforms
+
+### 1. GrantDossier
+- **URL**: https://grantdossier.com
+- **Category**: Nonprofit Research & IRS Form 990 Analytics
+- **Pricing & Access**: One-time custom research dossiers at $99, $249, and $499 USD (48-hour electronic PDF delivery, backed by a 100% money-back guarantee), plus free instant EIN foundation preview.
+- **Data Sources & Stack**: Public IRS Form 990 and Form 990-PF filings (FY2023–FY2025), ProPublica Nonprofit Explorer API v2, Cloudflare Pages & D1, excluding donor-advised funds (DAFs) to return 15–25 vetted institutional matches + 6-module Grant-Ready Application Toolkit.
+- **Target Audience**: US 501(c)(3) nonprofits, executive directors, development directors, and grant writers seeking an affordable alternative to high-cost annual foundation subscriptions.
+
+### 2. CanalScout
+- **URL**: https://canalscout.com
+- **Category**: Florida Waterfront & Canal-Lot GIS SaaS
+- **Pricing & Access**: Free tier (interactive parcel exploration & instant scoring), $29/mo Pro plan, $79/mo Investor plan with CSV export, and $99 one-time County Due-Diligence Packs.
+- **Data Sources & Stack**: Florida Department of Revenue (FDOR) statewide cadastral tax rolls (10.8M+ parcels across all 67 Florida counties), FDEP 24K National Hydrography Dataset (canal/waterway proximity), 0–100 vacancy/teardown scoring, direct County Property Appraiser and Zillow deep-links, Cloudflare Workers & D1.
+- **Target Audience**: Florida residential builders, waterfront land investors, real estate agents, and lot buyers evaluating canal access, seawalls, and buildable vacant parcels.
+
+### 3. Can I Go Boating Today?
+- **URL**: https://canigoboatingtoday.com
+- **Category**: Marine Weather & Boating Safety PWA
+- **Pricing & Access**: Free installable Progressive Web App (PWA) with real-time verdicts, calculators, and embeddable marina/blog widgets (`/embed/[slug]`).
+- **Data Sources & Stack**: National Weather Service (NWS) forecasts & active marine alerts, Open-Meteo marine wave/swell models, NDBC offshore/coastal buoys, and NOAA CO-OPS tide predictions across 63+ US coastal hubs; provides instant Go / Caution / No-Go verdicts by vessel size.
+- **Target Audience**: Recreational boaters, anglers, sailors, kayakers, and coastal marinas across the United States.
+
+### 4. My Huge Book of Coloring
+- **URL**: https://myhugebookofcoloring.com
+- **Category**: Original Coloring Books (Amazon KDP & Digital Packs)
+- **Pricing & Access**: Paperback editions on Amazon KDP and instant-download digital printable packs, plus free sample printable PDFs under `/printables/` and `/samples/`.
+- **Catalog & Stack**: 13 original titles spanning kids ages 1–12 and adult gift coloring books, static pre-built catalog & SEO blog on Cloudflare/GitHub Pages.
+- **Target Audience**: Parents, teachers, families, gift buyers, and adult coloring enthusiasts.
+
+### 5. CCC Publishing (Etsy Shop)
+- **URL**: https://cccpublishing.etsy.com
+- **Category**: Digital Printables & Interactive Holiday Kits
+- **Pricing & Access**: Instant digital downloads on Etsy (typically $4.99–$9.99 USD), including the Complete December Elf Bundle, Santa Letter Kit, Elf Arrival Letter Pair, NYE Kids Countdown Kit, and printable coloring packs.
+- **Format & Stack**: High-resolution >=300 DPI print-ready PDFs with embedded fonts and customizable AcroForm fillable fields.
+- **Target Audience**: Parents, families, party hosts, and holiday shoppers seeking instant-download printable activities.
+
+---
+
+## Policies, Billing & Contact
+
+- **Legal Entity**: OmniCloud Labs LLC (Florida, United States)
+- **General Inquiries**: hello@omnicloudlabs.com
+- **Support & Billing**: cole@omnicloudlabs.com (replies within 1 business day)
+- **Payments & Currency**: Processed securely in USD via Stripe
+- **Delivery & Guarantee**: Custom digital research reports delivered electronically within 48 hours; backed by a 30-day 100% money-back guarantee.
+- **Policy & Discovery URLs**:
+  - Home: https://omnicloudlabs.com/
+  - Privacy Policy: https://omnicloudlabs.com/privacy.html
+  - Terms of Service: https://omnicloudlabs.com/terms.html
+  - Refund & Cancellation Policy: https://omnicloudlabs.com/refund-policy.html
+  - Sitemap: https://omnicloudlabs.com/sitemap.xml
+  - Robots: https://omnicloudlabs.com/robots.txt
