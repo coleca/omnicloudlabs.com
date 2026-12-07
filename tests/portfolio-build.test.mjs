@@ -77,7 +77,8 @@ describe("omnicloudlabs.com production build & portfolio discovery", () => {
     assert.match(html, /Products\s*&amp;\s*Research Platforms/);
     assert.match(html, /<a[^>]+href="#products"[^>]*>Products<\/a>/);
     assert.match(html, /<link[^>]+rel="alternate"[^>]+href="https:\/\/omnicloudlabs\.com\/llms\.txt"/);
-    assert.ok(html.includes("G-56D36E6VPL"), "Missing GA4 tag");
+    assert.ok(html.includes("GTM-TKH7B2TH"), "Missing GTM container tag");
+    assert.ok(!html.includes("G-56D36E6VPL"), "Direct GA4 gtag should be removed so GTM owns GA4 without double-firing");
     assert.ok(html.includes("zhv39ugys3"), "Missing Clarity tag");
 
     const cards = [...html.matchAll(/<article class="product-card[^"]*">([\s\S]*?)<\/article>/g)];
