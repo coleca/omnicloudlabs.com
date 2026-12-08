@@ -56,10 +56,22 @@ describe("omnicloudlabs.com production build & portfolio discovery", () => {
       "robots.txt",
       "sitemap.xml",
       "CNAME",
+      "_headers",
     ]) {
       const fullPath = path.join(DIST_DIR, relPath);
       assert.equal(fs.existsSync(fullPath), true, `Missing dist/${relPath}`);
       assert.ok(fs.statSync(fullPath).size > 0, `Empty dist/${relPath}`);
+    }
+
+    const headersText = fs.readFileSync(path.join(DIST_DIR, "_headers"), "utf8");
+    for (const requiredHeader of [
+      "X-Content-Type-Options: nosniff",
+      "X-Frame-Options: DENY",
+      "Referrer-Policy: strict-origin-when-cross-origin",
+      "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+      "Content-Security-Policy:",
+    ]) {
+      assert.ok(headersText.includes(requiredHeader), `dist/_headers missing ${requiredHeader}`);
     }
 
     assert.equal(fs.readFileSync(path.join(DIST_DIR, "CNAME"), "utf8").trim(), "omnicloudlabs.com");
