@@ -10,9 +10,9 @@ const DIST_DIR = path.join(REPO_ROOT, "dist");
 
 const EXPECTED_PROPERTIES = [
   {
-    name: "GrantDossier",
-    url: "https://grantdossier.com",
-    track: "portfolio_grantdossier_click",
+    name: "Can I Go Boating Today",
+    url: "https://canigoboatingtoday.com",
+    track: "portfolio_boating_click",
   },
   {
     name: "CanalScout",
@@ -20,19 +20,14 @@ const EXPECTED_PROPERTIES = [
     track: "portfolio_canalscout_click",
   },
   {
-    name: "Can I Go Boating Today",
-    url: "https://canigoboatingtoday.com",
-    track: "portfolio_boating_click",
+    name: "GrantDossier",
+    url: "https://grantdossier.com",
+    track: "portfolio_grantdossier_click",
   },
   {
     name: "My Huge Book of Coloring",
     url: "https://myhugebookofcoloring.com",
     track: "portfolio_coloring_click",
-  },
-  {
-    name: "CCC Publishing",
-    url: "https://cccpublishing.etsy.com",
-    track: "portfolio_etsy_click",
   },
 ];
 
@@ -82,7 +77,7 @@ describe("omnicloudlabs.com production build & portfolio discovery", () => {
     }
   });
 
-  it("renders crawlable Portfolio Showcase with all 5 live revenue properties and analytics tracking in dist/index.html", () => {
+  it("renders crawlable Portfolio Showcase with all 4 active OmniCloud Labs properties and analytics tracking in dist/index.html", () => {
     const html = fs.readFileSync(path.join(DIST_DIR, "index.html"), "utf8");
 
     assert.match(html, /id="products"/);
@@ -94,7 +89,7 @@ describe("omnicloudlabs.com production build & portfolio discovery", () => {
     assert.ok(html.includes("zhv39ugys3"), "Missing Clarity tag");
 
     const cards = [...html.matchAll(/<article class="product-card[^"]*">([\s\S]*?)<\/article>/g)];
-    assert.equal(cards.length, 5, "Expected exactly 5 .product-card elements");
+    assert.equal(cards.length, 4, "Expected exactly 4 .product-card elements");
 
     for (const card of cards) {
       const cardHtml = card[1];
@@ -115,18 +110,60 @@ describe("omnicloudlabs.com production build & portfolio discovery", () => {
     }
   });
 
-  it("embeds valid Organization JSON-LD referencing all 5 live properties", () => {
+  it("embeds valid Organization JSON-LD with legal entity trust signals and all 4 active properties", () => {
     const html = fs.readFileSync(path.join(DIST_DIR, "index.html"), "utf8");
     const ldMatch = html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
     assert.ok(ldMatch, "Missing Organization JSON-LD block");
 
     const parsed = JSON.parse(ldMatch[1]);
     assert.equal(parsed["@type"], "Organization");
+    assert.equal(parsed.name, "OmniCloud Labs LLC");
+    assert.equal(parsed.legalName, "OmniCloud Labs LLC");
+    assert.equal(parsed.email, "cole@omnicloudlabs.com");
     assert.equal(parsed.url, "https://omnicloudlabs.com/");
+    assert.ok(Array.isArray(parsed.contactPoint) && parsed.contactPoint.length >= 1, "Missing contactPoint");
+    assert.equal(parsed.contactPoint[0].email, "cole@omnicloudlabs.com");
     assert.ok(Array.isArray(parsed.sameAs), "Organization JSON-LD must include sameAs array");
     for (const prop of EXPECTED_PROPERTIES) {
       assert.ok(parsed.sameAs.includes(prop.url), `Missing ${prop.url} in Organization.sameAs`);
     }
+  });
+
+  it("includes organization review trust signals, self-referencing canonicals, and anti-slop guardrails across all pages", () => {
+    const pageCanonicals = [
+      ["index.html", "https://omnicloudlabs.com/"],
+      ["privacy.html", "https://omnicloudlabs.com/privacy.html"],
+      ["terms.html", "https://omnicloudlabs.com/terms.html"],
+      ["refund-policy.html", "https://omnicloudlabs.com/refund-policy.html"],
+    ];
+
+    for (const [page, canonical] of pageCanonicals) {
+      const html = fs.readFileSync(path.join(DIST_DIR, page), "utf8");
+      assert.ok(
+        html.includes(`<link rel="canonical" href="${canonical}"`),
+        `Missing self-referencing canonical ${canonical} in ${page}`,
+      );
+      assert.ok(html.includes("OmniCloud Labs LLC"), `Missing legal name in ${page}`);
+      assert.ok(html.includes("Florida Limited Liability Company"), `Missing FL LLC designation in ${page}`);
+      assert.ok(html.includes("cole@omnicloudlabs.com"), `Missing official contact email in ${page}`);
+      assert.ok(html.includes('/favicon.ico'), `Missing /favicon.ico in ${page}`);
+    }
+
+    const indexHtml = fs.readFileSync(path.join(DIST_DIR, "index.html"), "utf8");
+    const visibleText = indexHtml
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ");
+    assert.doesNotMatch(
+      visibleText,
+      /\b(Elevate|Supercharge|Unleash|Streamline|Empower|Unlock|Transform)\b/i,
+      "Avoid performative startup slop verbs in index.html",
+    );
+    assert.doesNotMatch(
+      visibleText,
+      /[\u{1F300}-\u{1FAFF}]/u,
+      "Avoid emojis in UI copy",
+    );
   });
 
   it("maintains Products nav parity across privacy.html, terms.html, and refund-policy.html", () => {
@@ -136,7 +173,7 @@ describe("omnicloudlabs.com production build & portfolio discovery", () => {
     }
   });
 
-  it("includes all 5 properties and llms-full.txt cross-reference in dist/llms.txt and dist/llms-full.txt", () => {
+  it("includes all 4 active properties and llms-full.txt cross-reference in dist/llms.txt and dist/llms-full.txt", () => {
     const llmsTxt = fs.readFileSync(path.join(DIST_DIR, "llms.txt"), "utf8");
     const llmsFullTxt = fs.readFileSync(path.join(DIST_DIR, "llms-full.txt"), "utf8");
 

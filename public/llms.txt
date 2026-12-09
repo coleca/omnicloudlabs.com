@@ -1,13 +1,12 @@
-# OmniCloud Labs
+# OmniCloud Labs LLC
 
-> Independent digital publishing and software studio based in Florida, United States.
+> Florida Limited Liability Company operating independent web and mobile software products, cloud engineering, and digital publishing brands.
 
 ## Key Products & Properties
-- **GrantDossier** (https://grantdossier.com): Verified IRS Form 990 foundation research dossiers and grant-ready application templates for US 501(c)(3) nonprofits.
-- **CanalScout** (https://canalscout.com): Interactive Florida waterfront and vacant canal-lot GIS scouting across 10.8M+ parcels in all 67 Florida counties.
-- **Can I Go Boating Today?** (https://canigoboatingtoday.com): Live US coastal marine weather, wind, wave, and NOAA tide forecasts across 63+ coastal hubs.
-- **My Huge Book of Coloring** (https://myhugebookofcoloring.com): Original printable and paperback coloring books for kids and adults.
-- **CCC Publishing (Etsy)** (https://cccpublishing.etsy.com): Digital printable seasonal holiday kits and instant-download coloring packs with customizable PDFs.
+- **Can I Go Boating Today?** (https://canigoboatingtoday.com): Marine weather and launch verdicts for 68 US coastal spots across Web, iOS, and Android mobile apps.
+- **CanalScout** (https://canalscout.com): Florida waterfront and vacant canal lot bridge-clearance, seawall, and parcel intelligence across 10.8M+ parcels in all 67 Florida counties.
+- **GrantDossier** (https://grantdossier.com): Verified IRS Form 990-PF foundation research dossiers and grant-ready application templates for nonprofits and grant agencies.
+- **CCC Publishing / My Huge Book of Coloring** (https://myhugebookofcoloring.com): Large-print senior activity books, kids coloring books on Amazon KDP, and instant-download printable packs.
 
 ## Key Pages
 - Home: https://omnicloudlabs.com/
@@ -16,3 +15,4 @@
 - Terms of Service: https://omnicloudlabs.com/terms.html
 - Refund Policy: https://omnicloudlabs.com/refund-policy.html
 - Sitemap: https://omnicloudlabs.com/sitemap.xml
+- Official Contact: cole@omnicloudlabs.com
