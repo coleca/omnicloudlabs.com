@@ -42,20 +42,78 @@ if ('IntersectionObserver' in window) {
   revealNodes.forEach((node) => node.classList.add('is-visible'));
 }
 
-// Track key CTA and outbound clicks via GTM dataLayer / gtag
+// Detect internal/agent/automated traffic for GA4 filtering
+function isInternalTraffic() {
+  try {
+    const params = new URLSearchParams(window.location.search || '');
+    if (params.get('internal') === '1') {
+      window.localStorage.setItem('omnicloud_internal', '1');
+      return true;
+    }
+    if (window.localStorage.getItem('omnicloud_internal') === '1') {
+      return true;
+    }
+  } catch (_) {
+    // Ignore storage access errors in restricted browsing contexts
+  }
+  return typeof navigator !== 'undefined' && navigator.webdriver === true;
+}
+
+const INTERNAL_TRAFFIC = isInternalTraffic();
+
+function emitAnalyticsEvent(eventName, params = {}) {
+  const payload = INTERNAL_TRAFFIC
+    ? { ...params, traffic_type: 'internal' }
+    : { ...params };
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', eventName, payload);
+  } else {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...payload });
+  }
+}
+
+if (INTERNAL_TRAFFIC && typeof window.gtag === 'function') {
+  window.gtag('set', { traffic_type: 'internal' });
+}
+
+// Track GA4 key events and outbound/contact clicks via GTM dataLayer / gtag
 document.querySelectorAll('a[href^="mailto:"], a[data-track]').forEach((link) => {
   link.addEventListener('click', () => {
     const href = link.getAttribute('href') || '';
-    const label = link.dataset.track || (href.startsWith('mailto:') ? 'contact_email_click' : 'cta_click');
-    const payload = {
-      link_url: href,
-      link_text: link.textContent.trim(),
-    };
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', label, payload);
-    } else {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: label, ...payload });
+    const trackKey = link.dataset.track || '';
+    const linkText = link.textContent.trim();
+
+    if (trackKey.startsWith('portfolio_')) {
+      emitAnalyticsEvent('outbound_portfolio_click', {
+        portfolio_property: trackKey.replace(/^portfolio_|_click$/g, ''),
+        link_url: href,
+        link_text: linkText,
+      });
+      return;
     }
+
+    if (href.startsWith('mailto:')) {
+      emitAnalyticsEvent('contact_submit', {
+        contact_method: 'mailto',
+        link_url: href,
+        link_text: linkText,
+      });
+      return;
+    }
+
+    emitAnalyticsEvent(trackKey || 'cta_click', {
+      link_url: href,
+      link_text: linkText,
+    });
+  });
+});
+
+document.querySelectorAll('form').forEach((form) => {
+  form.addEventListener('submit', () => {
+    emitAnalyticsEvent('contact_submit', {
+      contact_method: 'form',
+      form_id: form.id || 'contact_form',
+    });
   });
 });

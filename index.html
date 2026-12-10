@@ -35,6 +35,22 @@
     />
     <!-- Google Tag Manager -->
     <script>
+      window.dataLayer = window.dataLayer || [];
+      (function() {
+        try {
+          var params = new URLSearchParams(window.location.search || '');
+          if (params.get('internal') === '1') {
+            window.localStorage.setItem('omnicloud_internal', '1');
+          }
+          var isInternal =
+            params.get('internal') === '1' ||
+            window.localStorage.getItem('omnicloud_internal') === '1' ||
+            window.navigator.webdriver === true;
+          if (isInternal) {
+            window.dataLayer.push({ traffic_type: 'internal' });
+          }
+        } catch (_) {}
+      })();
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
       new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
       j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=

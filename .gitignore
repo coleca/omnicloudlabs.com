@@ -5,3 +5,11 @@ Gemfile.lock
 .idea
 node_modules
 dist
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.dev.vars
+.wrangler/
+.cloudflare/
