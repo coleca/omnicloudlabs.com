@@ -163,6 +163,7 @@ button,
 
 .brand-logo {
   width: auto;
+  max-width: none;
   height: 2.5rem;
   transform: translateX(-0.72rem);
   transform-origin: left center;
