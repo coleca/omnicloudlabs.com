@@ -1,4 +1,4 @@
-# OmniCloud Labs LLC — Full Technical & Product Reference
+# OmniCloud Labs LLC: Full Technical & Product Reference
 
 > Florida Limited Liability Company operating independent web and mobile software products, cloud platform engineering, and digital publishing brands.
 
@@ -10,7 +10,7 @@ Official Contact & Support: cole@omnicloudlabs.com
 
 ## Technical & Engineering Capabilities
 
-OmniCloud Labs LLC partners with startup founders, product engineers, and technical leaders where product surface and cloud infrastructure move together:
+OmniCloud Labs LLC partners with startup founders, product engineers, and technical leaders where user-facing products and cloud infrastructure move together:
 
 - **Cloud & Platform Engineering**: Service architecture, CI/CD pipelines, Cloudflare Workers/Pages/D1/R2 and BigQuery data platforms, observability, identity boundaries, and operable cloud infrastructure.
 - **AI Applications & Internal Tools**: Copilots, retrieval-backed applications, agent workflows, and internal automation systems tied directly to production data and business logic.
